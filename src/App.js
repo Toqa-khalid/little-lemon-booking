@@ -1,23 +1,13 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import BookingForm from './BookingForm';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: 'center', fontFamily: 'sans-serif' }}>
+      <h1 style={{ color: '#211a16', marginTop: '2rem' }}>
+        حجز طاولة - مطعم ليتل ليمون
+      </h1>
+      <BookingForm />
     </div>
   );
 }
