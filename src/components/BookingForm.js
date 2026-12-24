@@ -58,6 +58,67 @@ function BookingForm({ availableTimes, dispatch, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-label="نموذج حجز طاولة">
+      <p className="form-section">موعد الحجز</p>
+
+      <div className="form-row">
+        <div>
+          <label htmlFor="date">التاريخ</label>
+          <input
+            type="date"
+            id="date"
+            name="date"
+            min={todayISO()}
+            value={formData.date}
+            onChange={handleChange}
+            {...a11y('date')}
+          />
+          {errorFor('date')}
+        </div>
+
+        <div>
+          <label htmlFor="time">الوقت</label>
+          <select id="time" name="time" value={formData.time} onChange={handleChange} {...a11y('time')}>
+            <option value="">{availableTimes.length ? 'اختر الوقت' : 'لا توجد أوقات متاحة'}</option>
+            {availableTimes.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+          {errorFor('time')}
+        </div>
+      </div>
+
+      <div className="form-row">
+        <div>
+          <label htmlFor="guests">عدد الضيوف</label>
+          <input
+            type="number"
+            id="guests"
+            name="guests"
+            min="1"
+            max={MAX_GUESTS}
+            value={formData.guests}
+            onChange={handleChange}
+            {...a11y('guests')}
+          />
+          {errorFor('guests')}
+        </div>
+
+        <div>
+          <label htmlFor="occasion">المناسبة</label>
+          <select id="occasion" name="occasion" value={formData.occasion} onChange={handleChange}>
+            {OCCASIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <p className="form-section">بيانات التواصل</p>
+
       <div>
         <label htmlFor="name">الاسم</label>
         <input id="name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} {...a11y('name')} />
@@ -80,60 +141,8 @@ function BookingForm({ availableTimes, dispatch, onSubmit }) {
         {errorFor('phone')}
       </div>
 
-      <div>
-        <label htmlFor="date">التاريخ</label>
-        <input
-          type="date"
-          id="date"
-          name="date"
-          min={todayISO()}
-          value={formData.date}
-          onChange={handleChange}
-          {...a11y('date')}
-        />
-        {errorFor('date')}
-      </div>
-
-      <div>
-        <label htmlFor="time">الوقت</label>
-        <select id="time" name="time" value={formData.time} onChange={handleChange} {...a11y('time')}>
-          <option value="">{availableTimes.length ? 'اختر الوقت' : 'لا توجد أوقات متاحة لهذا اليوم'}</option>
-          {availableTimes.map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-        </select>
-        {errorFor('time')}
-      </div>
-
-      <div>
-        <label htmlFor="guests">عدد الضيوف</label>
-        <input
-          type="number"
-          id="guests"
-          name="guests"
-          min="1"
-          max={MAX_GUESTS}
-          value={formData.guests}
-          onChange={handleChange}
-          {...a11y('guests')}
-        />
-        {errorFor('guests')}
-      </div>
-
-      <div>
-        <label htmlFor="occasion">المناسبة</label>
-        <select id="occasion" name="occasion" value={formData.occasion} onChange={handleChange}>
-          {OCCASIONS.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
       <button type="submit">احجز الآن</button>
+      <p className="hint">الإلغاء مجاني قبل الموعد بـ 24 ساعة</p>
     </form>
   );
 }

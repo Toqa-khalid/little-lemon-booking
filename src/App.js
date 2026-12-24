@@ -24,14 +24,18 @@ function App() {
   };
 
   return (
-    <div style={{ textAlign: 'center', fontFamily: 'sans-serif' }}>
-      <h1 style={{ color: '#211a16', marginTop: '2rem' }}>حجز طاولة - مطعم ليتل ليمون</h1>
+    <>
+      <header className="page-header">
+        <div className="mark" aria-hidden="true">🍋</div>
+        <h1>حجز طاولة - مطعم Little Lemon</h1>
+        <p>اختر الموعد المناسب لك وجهّزنا لك الطاولة</p>
+      </header>
       {booking ? (
         <ConfirmedBooking booking={booking} onNewBooking={newBooking} />
       ) : (
         <BookingForm availableTimes={times.times} dispatch={dispatch} onSubmit={submitForm} />
       )}
-    </div>
+    </>
   );
 }
 

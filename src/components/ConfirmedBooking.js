@@ -22,10 +22,11 @@ function ConfirmedBooking({ booking, onNewBooking }) {
 
   return (
     <section className="confirmed" aria-live="polite">
+      <div className="check" aria-hidden="true">✓</div>
       <h2>تم الحجز بنجاح!</h2>
-      <p>
+      <span className="ref">
         رقم الحجز: <strong dir="ltr">{booking.id}</strong>
-      </p>
+      </span>
       <dl>
         {rows.map(([k, v]) => (
           <div key={k}>
