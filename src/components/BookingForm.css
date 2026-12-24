@@ -69,3 +69,58 @@ button:hover {
   font-size: 0.82rem;
   margin-top: 0.35rem;
 }
+/* ---- additions: error state, textarea-free confirmation ---- */
+[aria-invalid="true"] {
+  border-color: #b8420f;
+}
+
+.confirmed {
+  max-width: 460px;
+  margin: 2.5rem auto;
+  background: #ffffff;
+  padding: 2.2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.confirmed h2 {
+  color: #211a16;
+  margin-top: 0;
+}
+
+.confirmed p {
+  color: #6d625a;
+}
+
+.confirmed dl {
+  text-align: start;
+  margin: 1.4rem 0;
+  border: 1px solid #d8cdbd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.confirmed dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+}
+
+.confirmed dl div:nth-child(odd) {
+  background: #faf6f0;
+}
+
+.confirmed dt {
+  color: #6d625a;
+}
+
+.confirmed dd {
+  margin: 0;
+  font-weight: 600;
+  color: #211a16;
+}
+
+.confirmed button {
+  width: 100%;
+}
