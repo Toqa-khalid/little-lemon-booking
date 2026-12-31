@@ -9,7 +9,7 @@ It shows the available times for each date, checks every field before submitting
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black)
 ![Testing Library](https://img.shields.io/badge/Testing_Library-Jest-C21325?logo=testinglibrary&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-12_passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-15_passing-brightgreen)
 
 **[🔗 Live Demo](https://toqa-khalid.github.io/little-lemon-booking/)**
 
@@ -21,12 +21,12 @@ It shows the available times for each date, checks every field before submitting
 
 ## ✨ Features
 
-- **Times by date**: choosing a date loads that day's open times through a `useReducer` store. A booked time disappears from the list and stays unavailable.
+- **Times by date**: choosing a date loads that day's open times through a `useReducer` store. Times that already passed today are hidden, and a booked time disappears from the list and stays unavailable.
 - **Validation**: checks the name, a Saudi mobile number (`05XXXXXXXX`), that the date isn't in the past, that a time is picked, and that there are 1–10 guests. Errors show next to each field and update while you type.
 - **Accessible**: every field has a label, and errors are linked with `aria-invalid` and `aria-describedby` and announced with `role="alert"`. The whole form works from the keyboard.
 - **Confirmation screen**: after booking you see a summary with a reference number instead of a browser `alert()`.
 - **Arabic-first**: the page is right-to-left and works on desktop and mobile.
-- **Tested**: 12 tests cover the reducer, the validation rules and full user flows. They run on every push through GitHub Actions.
+- **Tested**: 15 tests cover the reducer, the validation rules and full user flows. They run on every push through GitHub Actions.
 
 ## 📸 Screenshots
 
@@ -62,7 +62,7 @@ npm test
 
 | Suite | What it covers |
 |---|---|
-| `timesReducer.test.js` | Initial times, changing the date, booked times staying unavailable, same times for the same date |
+| `timesReducer.test.js` | Initial times, changing the date, booked times staying unavailable, past times hidden, same times for the same date |
 | `validate.test.js` | Required fields, Saudi phone format, past dates, guest limits |
 | `App.test.js` | Rendering, errors on an empty submit, errors clearing while typing, full booking flow through to the confirmation |
 
