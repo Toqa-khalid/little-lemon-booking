@@ -9,8 +9,19 @@ export const todayISO = () => {
 // state: { date, times, booked }
 //   times  — slots shown for the selected date
 //   booked — "date|time" keys already reserved in this session
+const pad = (n) => String(n).padStart(2, '0');
+
+// A slot is in the past when it's today and its time has already gone by.
+export const isPastSlot = (date, time, now = new Date()) => {
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  if (date !== today) return date < today;
+  return time <= `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+};
+
 const slotsFor = (date, booked) =>
-  date ? fetchAPI(new Date(date)).filter((t) => !booked.includes(`${date}|${t}`)) : [];
+  date
+    ? fetchAPI(new Date(date)).filter((t) => !booked.includes(`${date}|${t}`) && !isPastSlot(date, t))
+    : [];
 
 export const initializeTimes = () => {
   const date = todayISO();
