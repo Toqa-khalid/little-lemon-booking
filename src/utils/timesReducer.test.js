@@ -1,5 +1,12 @@
-import { initializeTimes, timesReducer, todayISO } from './timesReducer';
+import { initializeTimes, isPastSlot, timesReducer, todayISO } from './timesReducer';
 import { fetchAPI } from './api';
+
+// Freeze the clock at noon so results don't depend on when the tests run.
+beforeEach(() => {
+  jest.useFakeTimers('modern');
+  jest.setSystemTime(new Date('2027-01-10T12:00:00'));
+});
+afterEach(() => jest.useRealTimers());
 
 test('initializeTimes returns the available slots for today', () => {
   const state = initializeTimes();
@@ -26,4 +33,19 @@ test('a booked slot stays unavailable after switching dates and back', () => {
 
 test('the same date always returns the same slots', () => {
   expect(fetchAPI(new Date('2027-03-03'))).toEqual(fetchAPI(new Date('2027-03-03')));
+});
+
+test('past times for today are hidden', () => {
+  jest.setSystemTime(new Date('2027-01-10T19:10:00'));
+  const { times } = initializeTimes();
+  expect(times.every((t) => t > '19:10')).toBe(true);
+  expect(times).toEqual(fetchAPI(new Date('2027-01-10')).filter((t) => t > '19:10'));
+});
+
+test('isPastSlot compares date and time with now', () => {
+  const now = new Date('2027-01-10T19:10:00');
+  expect(isPastSlot('2027-01-10', '19:00', now)).toBe(true);
+  expect(isPastSlot('2027-01-10', '19:30', now)).toBe(false);
+  expect(isPastSlot('2027-01-09', '22:00', now)).toBe(true);
+  expect(isPastSlot('2027-01-11', '17:00', now)).toBe(false);
 });
